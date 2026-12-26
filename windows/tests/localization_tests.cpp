@@ -25,6 +25,12 @@ int main(){try{
     check(!renderTranslation("{999999999999999999999999999}",args),"Reject overflowing placeholder index");
     check(renderTranslation("{x} {01}",args)==std::nullopt,"Missing zero index stays an error");
     check(renderTranslation("{x} {} {-1}",{})=="{x} {} {-1}","Non-numeric braces remain literal");
+    check(!renderTranslation("{0}",{}) && !renderTranslation("plain",args),"Static text must not bypass argument validation");
+    check(renderTranslation("繁體中文",{})=="繁體中文" && renderTranslation("",{})=="","Static UTF-8 and empty labels");
+    check(localized("Hotkey saved","快捷键已保存",Language::traditionalChinese)=="快速鍵已儲存" &&
+          localized("Font","字体",Language::traditionalChinese)=="字型" &&
+          localized("Confirm (Return)","确认（回车）",Language::traditionalChinese)=="確認（Enter）",
+          "Windows Traditional Chinese terminology");
     // Mac 1.3.1 (79bc665): 818 core + 485 redesign rows (LocalizationCatalog.swift + LocalizationCatalogRedesign.swift); no
     // Windows-kept v1.2.0 pair is left (tools/localization_windows_kept.json). Adding a kept row changes this count.
     const auto catalog=translationCatalog();check(catalog.size()==1303,"Full pinned five-language catalog");

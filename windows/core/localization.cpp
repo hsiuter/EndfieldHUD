@@ -20,9 +20,44 @@
 
 namespace endfield::core {
 namespace {
-constexpr TranslationEntry entries[]{
-#include "core/localization_catalog.inc"
+constexpr auto keyLess = [](const TranslationEntry& e, const auto& key) {
+    return e.english < key.first || (e.english == key.first && e.simplifiedChinese < key.second);
 };
+constexpr auto entries = []() consteval {
+    TranslationEntry source[]{
+#include "core/localization_catalog.inc"
+    };
+    // Resolve both source keys at compile time. A stale override fails the build.
+    auto set = [&](std::string_view en, std::string_view zh, std::string_view tw) {
+        auto row = std::lower_bound(std::begin(source), std::end(source), std::pair{en,zh}, keyLess);
+        if (row == std::end(source) || row->english != en || row->simplifiedChinese != zh)
+            throw "Windows translation missing from upstream catalog";
+        row->traditionalChinese = tw;
+    };
+    set("Font", "字体", "字型");
+    set("Hotkey restored", "已恢复默认快捷键", "已恢復預設快速鍵");
+    set("Hotkey saved", "快捷键已保存", "快速鍵已儲存");
+    set("Hotkey unavailable", "快捷键不可用", "快速鍵無法使用");
+    set("Open with hotkey", "使用快捷键打开", "使用快速鍵開啟");
+    set("Press a shortcut", "请按快捷键", "請按快速鍵");
+    set("Scroll modules down", "向下滚动模块", "向下捲動模組");
+    set("Scroll modules up", "向上滚动模块", "向上捲動模組");
+    set("CLICK OUTSIDE TO CLOSE", "点击外侧关闭", "按一下外側關閉");
+    set("Click the icon to change it", "点击图标即可更换", "按一下圖示即可更換");
+    set("Click a skill, or 1–4", "点击技能，或按 1–4", "按一下技能或按 1–4");
+    set("Esc, or click the skill again", "按 Esc，或再次点击该技能", "按 Esc 或再按一下該技能");
+    set("Click, or Return", "点击，或按 Return 键", "按一下或按 Enter");
+    set("Confirm (Return)", "确认（回车）", "確認（Enter）");
+    set("Return saves. Escape cancels", "回车保存，Esc 取消", "按 Enter 儲存，按 Esc 取消");
+    set("Return applies the name. Save shortcut stores your changes", "回车应用名称，点击保存快捷方式以保存修改",
+        "按 Enter 套用名稱，按一下「儲存捷徑」以儲存變更");
+    set(". Arrow keys select; Return copies; Delete removes the cached item", "。方向键选择，回车复制，Delete 删除缓存项目",
+        "。用方向鍵選取，按 Enter 複製，按 Delete 刪除快取項目");
+    set("Enter minutes or min:sec, between 0:01 and 1440:00. Return saves; Escape cancels",
+        "输入分钟数或分:秒，范围为 0:01 至 1440:00。回车保存，Esc 取消",
+        "輸入分鐘數或分:秒，範圍為 0:01 至 1440:00。按 Enter 儲存，按 Esc 取消");
+    return std::to_array(source);
+}();
 constexpr std::array<std::string_view,6> settings{"system","english","simplifiedChinese","traditionalChinese","japanese","korean"};
 std::string_view selected(const TranslationEntry& e,Language l){switch(l){
 case Language::simplifiedChinese:return e.simplifiedChinese;case Language::traditionalChinese:return e.traditionalChinese;
@@ -99,10 +134,11 @@ TextRegion firstRegion(std::span<const std::string_view> preferred){
 TextRegion regionFor(Language l,TextRegion systemRegion)noexcept{return regionNaming(l).value_or(systemRegion);}
 std::span<const TranslationEntry> translationCatalog()noexcept{return entries;}
 const TranslationEntry*translationEntry(std::string_view english,std::string_view simplified)noexcept{
-    const auto found=std::lower_bound(std::begin(entries),std::end(entries),std::pair{english,simplified},[](const auto&e,const auto&key){return e.english<key.first||(e.english==key.first&&e.simplifiedChinese<key.second);});
-    return found!=std::end(entries)&&found->english==english&&found->simplifiedChinese==simplified?found:nullptr;
+    const auto found=std::lower_bound(std::begin(entries),std::end(entries),std::pair{english,simplified},keyLess);
+    return found!=std::end(entries)&&found->english==english&&found->simplifiedChinese==simplified?&*found:nullptr;
 }
 std::optional<std::string>renderTranslation(std::string_view value,std::span<const std::string_view>arguments){
+    if (arguments.empty() && value.find('{') == value.npos) return std::string(value);
     std::vector<bool>used(arguments.size());std::string result;result.reserve(value.size());std::size_t at{};
     while(at<value.size()){
         if(value[at]=='{'&&at+1<value.size()&&value[at+1]>='0'&&value[at+1]<='9'){
