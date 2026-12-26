@@ -114,7 +114,7 @@ void displayAdaptation(const ehud::data::Json& fixture) {
     // SHELL-37 (SystemHUDView.hintLabel :2654): the catalog row, the shortcut always named.
     check(DesktopClockArtworkPlan::footerText("CTRL + `", localized("CLICK OUTSIDE TO CLOSE", "点击外侧关闭", Language::english)) == "ESC / CTRL + ` / CLICK OUTSIDE TO CLOSE",
         "The footer names the shortcut and the uppercase catalog close text");
-    check(localized("CLICK OUTSIDE TO CLOSE", "点击外侧关闭", Language::traditionalChinese) == "按一下外側關閉" && localized("CLICK OUTSIDE TO CLOSE", "点击外侧关闭", Language::japanese) == "外側をクリックして閉じる"
+    check(localized("CLICK OUTSIDE TO CLOSE", "点击外侧关闭", Language::traditionalChinese) == "點擊外側關閉" && localized("CLICK OUTSIDE TO CLOSE", "点击外侧关闭", Language::japanese) == "外側をクリックして閉じる"
         && localized("CLICK OUTSIDE TO CLOSE", "点击外侧关闭", Language::korean) == "바깥쪽을 클릭하여 닫기" && localized("CLICK OUTSIDE TO CLOSE", "点击外侧关闭", Language::simplifiedChinese) == "点击外侧关闭",
         "The close text comes from the catalog in all five languages");
 }

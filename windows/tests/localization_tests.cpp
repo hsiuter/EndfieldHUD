@@ -27,8 +27,9 @@ int main(){try{
     check(renderTranslation("{x} {} {-1}",{})=="{x} {} {-1}","Non-numeric braces remain literal");
     check(!renderTranslation("{0}",{}) && !renderTranslation("plain",args),"Static text must not bypass argument validation");
     check(renderTranslation("繁體中文",{})=="繁體中文" && renderTranslation("",{})=="","Static UTF-8 and empty labels");
-    check(localized("Hotkey saved","快捷键已保存",Language::traditionalChinese)=="快速鍵已儲存" &&
-          localized("Font","字体",Language::traditionalChinese)=="字型" &&
+    check(localized("Hotkey saved","快捷键已保存",Language::traditionalChinese)=="快捷鍵已儲存" &&
+          localized("Font","字体",Language::traditionalChinese)=="字體" &&
+          localized("Click, or Return","点击，或按 Return 键",Language::traditionalChinese)=="點擊，或按 Enter 鍵" &&
           localized("Confirm (Return)","确认（回车）",Language::traditionalChinese)=="確認（Enter）",
           "Windows Traditional Chinese terminology");
     // Mac 1.3.1 (79bc665): 818 core + 485 redesign rows (LocalizationCatalog.swift + LocalizationCatalogRedesign.swift); no

@@ -34,19 +34,7 @@ constexpr auto entries = []() consteval {
             throw "Windows translation missing from upstream catalog";
         row->traditionalChinese = tw;
     };
-    set("Font", "字体", "字型");
-    set("Hotkey restored", "已恢复默认快捷键", "已恢復預設快速鍵");
-    set("Hotkey saved", "快捷键已保存", "快速鍵已儲存");
-    set("Hotkey unavailable", "快捷键不可用", "快速鍵無法使用");
-    set("Open with hotkey", "使用快捷键打开", "使用快速鍵開啟");
-    set("Press a shortcut", "请按快捷键", "請按快速鍵");
-    set("Scroll modules down", "向下滚动模块", "向下捲動模組");
-    set("Scroll modules up", "向上滚动模块", "向上捲動模組");
-    set("CLICK OUTSIDE TO CLOSE", "点击外侧关闭", "按一下外側關閉");
-    set("Click the icon to change it", "点击图标即可更换", "按一下圖示即可更換");
-    set("Click a skill, or 1–4", "点击技能，或按 1–4", "按一下技能或按 1–4");
-    set("Esc, or click the skill again", "按 Esc，或再次点击该技能", "按 Esc 或再按一下該技能");
-    set("Click, or Return", "点击，或按 Return 键", "按一下或按 Enter");
+    set("Click, or Return", "点击，或按 Return 键", "點擊，或按 Enter 鍵");
     set("Confirm (Return)", "确认（回车）", "確認（Enter）");
     set("Return saves. Escape cancels", "回车保存，Esc 取消", "按 Enter 儲存，按 Esc 取消");
     set("Return applies the name. Save shortcut stores your changes", "回车应用名称，点击保存快捷方式以保存修改",
